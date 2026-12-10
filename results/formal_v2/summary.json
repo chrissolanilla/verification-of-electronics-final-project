@@ -1,0 +1,30 @@
+{
+  "clean_bmc": {
+    "expected": "PASS",
+    "verdict": "PASS"
+  },
+  "clean_cover": {
+    "expected": "PASS",
+    "verdict": "PASS"
+  },
+  "clean_prove": {
+    "expected": "PASS",
+    "verdict": "PASS"
+  },
+  "mine_bmc": {
+    "expected": "FAIL",
+    "verdict": "FAIL"
+  },
+  "mine_p3": {
+    "expected": "PASS",
+    "verdict": "PASS"
+  },
+  "trojan_bmc": {
+    "expected": "FAIL",
+    "verdict": "FAIL"
+  },
+  "trojan_p3": {
+    "expected": "PASS",
+    "verdict": "PASS"
+  }
+}

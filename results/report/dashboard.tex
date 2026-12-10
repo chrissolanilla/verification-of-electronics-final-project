@@ -1,0 +1,21 @@
+\begin{tabular}{@{}p{0.29\linewidth}p{0.67\linewidth}@{}}
+\toprule Metric & Measured result \\ \midrule
+Clean simulation & 4/4 PASS; 14.89 s local wall time \\
+Lint, both supplied variants & 1 DECLFILENAME each; 2 waived, 0 remaining \\
+Functional coverage & Directed 90/90; random-only 84/90; combined 90/90 \\
+Coverpoint / cross bins & 54/54 points; 36/36 cross cells \\
+X1 directed closure & 4/4 at sampled edge 36 \\
+X2 directed closure & 18/18 at sampled edge 50 \\
+X3 directed closure & 4/4 at sampled edge 354 \\
+X4 directed closure & 10/10 at sampled edge 344 \\
+Combined directed closure & Sampled edge 354 \\
+Released / custom simulation & 7/7 / 8/9; custom arbitrary-key backdoor survives \\
+Hidden simulation (Gradescope) & 18/20; autograder 10/10 \\
+Hidden difficulty counts & Standard 8/8; hard 8/8; very hard 2/4 \\
+Detection speed (ungraded) & 74.1/100; median first failure 2.3 us simulated \\
+Remote clean runtime & 16.0 us simulated; 20.8 s wall-clock \\
+Strategy 1: CRV + scoreboard & 4/4 clean; random-only 84/90; full suite released 7/7, custom 8/9 \\
+Strategy 2: formal contract & Clean BMC + induction PASS; six covers; both backdoors P1/P2 FAIL \\
+Security verdict & Clean P1/P2/P3 PASS; planted Trojan rejected; P3 alone insufficient \\
+\bottomrule
+\end{tabular}

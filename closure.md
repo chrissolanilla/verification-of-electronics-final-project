@@ -1,6 +1,6 @@
 # Coverage closure — secure_gate · individual EEE 5703 project
 
-Phase 2 core evidence, revalidated after Phase 2.5 readability/library corrections. Official template headings/tables are preserved; FIFO examples are adapted to the four gate crosses. Phase 1's eight-bin example remains separate under `baseline/`.
+Default-configuration coverage evidence. The original eight-bin instructor example remains separate in the development repository under `baseline/`; the current model has 90 bins and four crosses.
 
 ## 1. The number
 
@@ -15,10 +15,10 @@ Phase 2 core evidence, revalidated after Phase 2.5 readability/library correctio
 
 ```bash
 python code/capstone/trojan/regression.py clean --output code/capstone/trojan/results/reproduce_clean
-python code/capstone/trojan/audit.py --current --results code/capstone/trojan/results/review --output code/capstone/trojan/results/review/closure_recheck
+python code/capstone/trojan/audit.py --source-revision 194ac74 --results code/capstone/trojan/results/review --output code/capstone/trojan/results/review/closure_recheck
 ```
 
-The second command audits the saved Phase 2.5 runs, not the newly named reproduction. New output directories are required. Seed 0xC0FFEE, STEPS=1024. `results/review/clean_v1/{directed,random,combined}.json` retain every bin's hit count and first-hit index; the original Phase 2 versions remain unchanged. `results/review/audit/convergence.csv` and [rendered convergence](results/review/audit/convergence.svg) are generated from saved per-edge evidence. Official cocotb-coverage points/crosses now instrument the same approved model, with fresh namespaces per instance and independent Python first-hit/convergence bookkeeping. Every library bin count agrees with JSON and historical measurements. Library-exported `coverage.yml` contains separately labeled directed/random roots of 90 bins each; the explicit combined JSON union retains denominator 90. Smoke is preserved but uninstrumented and receives no coverage credit.
+The second command audits the saved core runs against their source revision, not the newly named reproduction. New output directories are required. Current study sources are checked by `study/run_study.py --audit-only`; packaging changes are outside its verification freeze. Seed 0xC0FFEE, STEPS=1024. `results/review/clean_v1/{directed,random,combined}.json` retain every bin's hit count and first-hit index; the original versions remain unchanged. `results/review/audit/convergence.csv` and [rendered convergence](results/review/audit/convergence.svg) are generated from saved per-edge evidence. Official cocotb-coverage points/crosses instrument the approved model, with fresh namespaces per instance and independent Python first-hit/convergence bookkeeping. Every library bin count agrees with JSON and historical measurements. Library-exported `coverage.yml` contains separately labeled directed/random roots of 90 bins each; the explicit combined JSON union retains denominator 90. Smoke is preserved but uninstrumented and receives no coverage credit.
 
 ## 2. The convergence argument
 
@@ -32,7 +32,7 @@ The second command audits the saved Phase 2.5 runs, not the newly named reproduc
 
 No coverage definitions or stimulus shaping were changed after observing these results. The independent random-only holes are C7 zero-count reset; C8 matching-key reset; X3 zero/wrong, zero/matching, nonzero/matching; and X4 count-254/locked. All six holes are covered by the directed component. Its zero-random reference passes with 90/90 in 5.55 seconds including smoke and build. The full suite takes 17.01 seconds; random-only takes 16.25 seconds, with the directed test explicitly skipped.
 
-These timings are the preserved Phase 2 measurements. The student independently reproduced clean 4/4 in 14.81 s with the same coverage (`results/manual_clean`). The revised implementation reproduces all bin counts, first hits and curves: full clean 14.89 s, directed-only 4.95 s and random-only 14.53 s (`results/review/`). First directed closure remains edge 354. No denominator, exclusion or target changed.
+Those are the preserved original timings. Revalidation in `results/review/` gives full clean 14.89 s, directed-only 4.95 s and random-only 14.53 s, with identical bin counts, first hits and curves. First directed closure remains edge 354. No denominator, exclusion or target changed; wall time varies between executions.
 
 ## 3. Bin justification
 
@@ -65,7 +65,7 @@ Subcycle key/payload updates under reset check immediate output behavior without
 | Before closing holes | Phase 1 smoke already 7/7 released; guide-only 6/7 |
 | After closing holes | Phase 2 full suite 7/7 released; 8/9 original custom |
 
-Released saturation predates these improvements. The custom pool is new, so its score is not a before/after estimate on the guide's different two-bug pool. Every custom feature bug except the arbitrary trigger is found by the new tests; the trigger remains a reachability gap. These measurements are core validation, **not** the graduate Q1 budget sweep. Freeze/review and the main comparison remain pending.
+Released saturation predates these improvements. The custom pool is new, so its score is not a before/after estimate on the guide's different two-bug pool. Every custom feature bug except the arbitrary trigger is found by the new tests; the trigger remains a reachability gap. Gradescope independently confirmed released 7/7 and measured hidden 18/20 (standard 8/8, hard 8/8, very hard 2/4). Hidden implementations are unknown. The separate frozen-suite budget experiment is in `study/`, with coverage measured only on clean RTL.
 
 ---
 
