@@ -1,0 +1,4 @@
+`verilator_config
+// SPEC gives both supplied variants the same top for interchangeable verification.
+lint_off -rule DECLFILENAME -file "*secure_gate_clean.sv"
+lint_off -rule DECLFILENAME -file "*secure_gate_trojan.sv"

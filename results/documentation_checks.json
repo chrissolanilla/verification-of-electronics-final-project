@@ -1,0 +1,109 @@
+{
+  "checks": "packet text, official headings/tables, contribution adaptation, fences/comments",
+  "packet_checks": {
+    "Final Project - Sign Off a Design You Did Not Write.pdf": {
+      "pdf_sha256": "b8a155ea50e3d57b005a0364a15c22fe021fab261bc5648cc22c39f77cefc426",
+      "text_matches_pdf": true
+    },
+    "Final Project Guide - Track C secure_gate.pdf": {
+      "pdf_sha256": "52b67ab0bca46b4bc85a1b2b9b98815f4448fed6526d4c5af32bc5058a2c054c",
+      "text_matches_pdf": true
+    },
+    "Graduate Study (EEE 5703) - Measure One Claim About Your Own Verification.pdf": {
+      "pdf_sha256": "f3637f4feaaad6c575468694e1a5f68dcd046dc7e18029dc8b50ca3ab639b37a",
+      "text_matches_pdf": true
+    }
+  },
+  "per_command_environment_override": {
+    "guide_only_released": {
+      "MAKEFLAGS": "MODULE=test_final"
+    }
+  },
+  "python": "3.11.16 (main, Aug 12 2026, 23:03:19) [GCC 15.3.0]",
+  "source_sha256": {
+    "AGENTS.md": "c6a829e7c6e5a1ff3972cd35be77562462ebf094ff4023b9520d55216fdbe9dd",
+    "HANDOFF.md": "7a2cec0af90f872c767bed9ee3ccdb1d18cff237c82438d6f2576de485d39924",
+    "code/capstone/trojan/.gitignore": "f7d2f9efa962f845bffacdd572589c850fa4d3e213bcc89c0f23a0aea25d17ec",
+    "code/capstone/trojan/CONTRIBUTIONS.md": "dc5d989136bbf1b0975094b426221ffbf8885bea887ac87fdb82ae5eef3bab1f",
+    "code/capstone/trojan/FINDINGS.md": "efb917c73d98ba631d9b961c21bfa177539a24fea6538b9b6b163f5d9e5ea719",
+    "code/capstone/trojan/Makefile": "8146b3bd93bb05788840c11d0cb1282ff0ceac7b32df9493ff84c3a834345b08",
+    "code/capstone/trojan/PHASE1_REQUIREMENTS.md": "af80bf9a3b36cb9aa182236a6f3dfe841707482adb2b8384a9e82af1283c6ff9",
+    "code/capstone/trojan/README.md": "9072364d5e1878625c2a5634dca26fe769809955469cb9a41597555769a07c7a",
+    "code/capstone/trojan/REGRESSION_DESIGN.md": "5fb2d91a42f1870bd085ec622d06792ab4aae9efd921b17cf7d57012663e5769",
+    "code/capstone/trojan/SPEC.md": "871cb79cd96caf7feda658dec734ea8e409018f923797d9aa2324286791752ca",
+    "code/capstone/trojan/SUBMISSION_STATUS.md": "9981c6925d8661e15640ed02439f9d6b413da9f350ff3e0e5cf487259ad75022",
+    "code/capstone/trojan/ai_log.md": "f056744c7811f3ae2f4a90b8dc1806388e8210206bc79cae76617d0db4d4d464",
+    "code/capstone/trojan/audit.py": "8ab2e2879f708c31194052a0318f3c30f22dc80963e7720a62fd898cc7618eab",
+    "code/capstone/trojan/baseline/.gitignore": "4a9ea79e148b42835dc3864006bcfb39ca3ae1ab5c8479c45f8075e7977d6ec4",
+    "code/capstone/trojan/baseline/PROVENANCE.md": "db7d5b102e3792fb65dab3f5cb86e6fb8646d9ce3dcf7c03195564d6b4d71b78",
+    "code/capstone/trojan/baseline/audit_baseline.py": "1135c539508050ae7292c4b39c3c13b7b4622e1e49e0ce4b1a193a3badb914ec",
+    "code/capstone/trojan/baseline/capture_mutations.py": "db5e4e03d77ad448075e2ec066889abee5edde2e79390a8037ceb5073ea15886",
+    "code/capstone/trojan/baseline/check_phase1.py": "439cea6fdcdbee7b97fea7140f9d5f1b13b1c8b37f91233fcfce35a0b79dc9d8",
+    "code/capstone/trojan/baseline/guide/Makefile": "d06a5dc1e8fad492f9a79bcedf840d13346599a092ab7d6980f1c03dbde45f26",
+    "code/capstone/trojan/baseline/guide/env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code/capstone/trojan/baseline/guide/env/coverage.py": "f810b4bb21a9f0a34e2f9eb4f55f019d280a350be8dfaff4c3bc97bffde9a9a5",
+    "code/capstone/trojan/baseline/guide/env/gate_env.py": "28afb69434946068e1d50e02a67931a7991995f01a7b3b70d48d787989f772c5",
+    "code/capstone/trojan/baseline/guide/env/stimulus.py": "7049759e00c3835f42c8cc4110365d7e6f9375f9747a5144e6bec2d4faad8d76",
+    "code/capstone/trojan/baseline/guide/formal/gate.sby": "67d54abad1daca4091200146c7963046c264ec2c80ac827cafc3d5b2b64fa3ef",
+    "code/capstone/trojan/baseline/guide/formal/gate_props.sv": "7422706ae9ee47263fa26fb110d043e6435ca18515f51cfe53efaa9a7de20f8d",
+    "code/capstone/trojan/baseline/guide/lint_waivers.vlt": "f80358631db0dd3a549b3814e0c22b315964ed28220f83f9b079dbd4b1d04082",
+    "code/capstone/trojan/baseline/guide/mutants_mine.yaml": "605df9cd7055fbda948c78bde0e6b8037eb987fae31e479c0804be0d8d951f02",
+    "code/capstone/trojan/baseline/guide/probe.py": "f9fdf38dc2ad90240a2007a9b0105dc0a3f4502038447a9580f626b43a944fc7",
+    "code/capstone/trojan/baseline/guide/test_final.py": "33e65a7039f25f2d8e4d8ba0f4d3c8194272c8ce3b1dd2d2abdac6f4b7839bcf",
+    "code/capstone/trojan/baseline/phase1_prompt.txt": "d5f81de0fd2028bc36daad18521179665a53e66cd443b5534d7d67eda9b5a357",
+    "code/capstone/trojan/baseline/run_baseline.py": "fe4f098b69c1e0a4d1aac709d3811651bef1a2c2c4a055eedac116cfd1a65480",
+    "code/capstone/trojan/capture_phase2.py": "0142e5482a9ef86100d501f91360820d32855c0dfe1e3d3bfaea6e555fb91071",
+    "code/capstone/trojan/closure.md": "ee49a14851f9a3d6f3ac93c354f11f0957f40a91592bc5c1dfc22dc08e57847a",
+    "code/capstone/trojan/env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "code/capstone/trojan/env/coverage.py": "b4cb15d9bb805b1b0c0f6e031dd44b7b8d0485e19eaccd793311ec8b813daecf",
+    "code/capstone/trojan/env/gate_env.py": "fd0df51bbdb145ac7cd68b3201a8d6bbedd2d4509398623c8ce85745e87ada63",
+    "code/capstone/trojan/env/stimulus.py": "8ffad7ba25ef2f1cf372a2bd55133d44192c56ccaa541def6ed61a33fc122776",
+    "code/capstone/trojan/formal/gate.sby": "049eea37a579e0469635e14592ff9a97ea8d2565ef2d674e13d50bd4e7bc671c",
+    "code/capstone/trojan/formal/gate_props.sv": "8655d23775ddf72bbdc326fb8e9c17cb565953850b9207a6d44250fb7e869fa2",
+    "code/capstone/trojan/lint_waivers.vlt": "208041c43439ddd7a094fbea448e49c04927b8727161c44c53d4cfffdb54b84c",
+    "code/capstone/trojan/mutants_mine.yaml": "6ed998f99ac0b07117de4c83daa757975c4a2e606fde0584eb691bbe9cb243d4",
+    "code/capstone/trojan/mutants_released.yaml": "9e43a341a347f84101611314b55110877e000981d1d15b25249f332f42f37b8d",
+    "code/capstone/trojan/package.py": "ce82ca035979ad0bed32f49dc9c552e23a4adc5817c6c91f032a8141b8365963",
+    "code/capstone/trojan/phase2_checks.json": "245b0e1d853ba3efca2e278e77a7001a9b0178079c158c04956d504e0ebd3eed",
+    "code/capstone/trojan/probe.py": "76c6094e83ad73d8bb490168446e7830cb1c445b511651fee6223d22ecdf92eb",
+    "code/capstone/trojan/proofs.md": "05aeb8604e47796352e6f692084c6adbd26ef1263027f1e64d6897e50d036b6d",
+    "code/capstone/trojan/regression.py": "d6d503c0f3058e31b7d83fdffc67ff7e62b5b5f1e5385c3b3ab08cece8b1f480",
+    "code/capstone/trojan/secure_gate_clean.sv": "110f6bd8755637521b4f804b4d76e93bcf917fe8623a56ec18b75152a461ae04",
+    "code/capstone/trojan/secure_gate_trojan.sv": "c240e430c16dbff64779c82d4dc063e5a188a2ea81a4848ea6c7ebceecf59bee",
+    "code/capstone/trojan/strategies.md": "f954f3c6909cce6a4383a473838f3e505ae3e9c8ef4cdf0426ba0f6b69a81b81",
+    "code/capstone/trojan/study/README.md": "9cef1df81e4f41e5674773824099b7c948e791f64b16cbd7ce344c57e3127898",
+    "code/capstone/trojan/test_final.py": "b1e2f1785b55f6645cc95da9675a4025bb552aa385fac48db0c57f0468379593",
+    "code/capstone/trojan/test_smoke.py": "7eac1135c724fdb2f49095dd3f778e4d30cc9a5ba551c6c4022bfcbb78baed17",
+    "code/capstone/trojan/vplan.md": "14e6f0d0c03193e5376a74214ac969484393915fc24f0392670da6ee02c0979c"
+  },
+  "tools": {
+    "iverilog": {
+      "executable_sha256": "ce3359fc24ebce54e2c7ac4247c519d129867bd925786c6fc371720e71267a91",
+      "resolved_executable": "/nix/store/6wf8n6d045y6z0fidpg06jrprjzm3q4r-iverilog-13.0/bin/iverilog"
+    },
+    "pdftotext": {
+      "executable_sha256": "1e5d27d6fc8573a8cf67a250995af612d1ff964ecb9159805d431a20e5998217",
+      "resolved_executable": "/usr/bin/pdftotext"
+    },
+    "python": {
+      "executable_sha256": "4c63ea5b37b35199d4dca6a8daf4bc0bc767a3767120ea369ef5a1c865ef708a",
+      "resolved_executable": "/nix/store/yprcwha8bf8cag7kzbsiyfa180vm595w-python3-3.11.16/bin/python3.11"
+    },
+    "sby": {
+      "executable_sha256": "d5c140e0c62d8b2ecc1906a8907b7f679969e8de06fd878f757ad05b11c3f0e8",
+      "resolved_executable": "/nix/store/hxl0rw6wvzmdcmrniwq1r9xvjbfn4k9h-sby-0.68/bin/sby"
+    },
+    "verilator": {
+      "executable_sha256": "f8ba99d21152b263d95632d484fa051a971180631c033af7d72b630c599af037",
+      "resolved_executable": "/nix/store/ld8s7qf8fqx64wpir5bpqhxawxm33mj3-verilator-5.050/bin/verilator"
+    },
+    "yosys": {
+      "executable_sha256": "0d69a8285cf8a011e466a179a0559ffd2abfe6761e29ae4a8f2dfb67a90ee499",
+      "resolved_executable": "/nix/store/slvgs8kvy4vxvf9li522vj6fp2iv4fsd-yosys-0.68/bin/yosys"
+    },
+    "z3": {
+      "executable_sha256": "49162af210ee76b3e115e58b687c52f974d32124ce99dd8f42f2696af4a17b41",
+      "resolved_executable": "/nix/store/xv5zrxcpp6qj1lkbq1kxj5xfv017v39n-z3-4.16.0/bin/z3"
+    }
+  }
+}

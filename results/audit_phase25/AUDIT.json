@@ -1,0 +1,149 @@
+{
+  "counterexamples": {
+    "mine_bmc": {
+      "data_in": 1,
+      "data_out": 1,
+      "key": "0x13579bdf",
+      "rst_n": 0,
+      "unlocked": 1
+    },
+    "trojan_bmc": {
+      "data_in": 1,
+      "data_out": 1,
+      "key": "0xdeadbeef",
+      "rst_n": 0,
+      "unlocked": 1
+    }
+  },
+  "coverage": {
+    "combined": 90,
+    "directed": 90,
+    "directed_samples": 354,
+    "first_directed_closure": 354,
+    "random": 84,
+    "random_holes": {
+      "C7": [
+        0
+      ],
+      "C8": [
+        1
+      ],
+      "X3": [
+        0,
+        1,
+        3
+      ],
+      "X4": [
+        6
+      ]
+    }
+  },
+  "covers": [
+    [
+      "1",
+      "cover_match"
+    ],
+    [
+      "1",
+      "cover_wrong"
+    ],
+    [
+      "2",
+      "cover_wrap"
+    ],
+    [
+      "2",
+      "cover_hold"
+    ],
+    [
+      "2",
+      "cover_reset_priority"
+    ],
+    [
+      "2",
+      "cover_increment"
+    ]
+  ],
+  "evidence_directory": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results",
+  "executable": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+  "formal": {
+    "clean_bmc": {
+      "expected": "PASS",
+      "verdict": "PASS"
+    },
+    "clean_cover": {
+      "expected": "PASS",
+      "verdict": "PASS"
+    },
+    "clean_prove": {
+      "expected": "PASS",
+      "verdict": "PASS"
+    },
+    "mine_bmc": {
+      "expected": "FAIL",
+      "verdict": "FAIL"
+    },
+    "mine_p3": {
+      "expected": "PASS",
+      "verdict": "PASS"
+    },
+    "trojan_bmc": {
+      "expected": "FAIL",
+      "verdict": "FAIL"
+    },
+    "trojan_p3": {
+      "expected": "PASS",
+      "verdict": "PASS"
+    }
+  },
+  "mutations": {
+    "custom_v1": {
+      "found": 8,
+      "survivors": [
+        "arbitrary_backdoor"
+      ],
+      "total": 9
+    },
+    "released_v1": {
+      "found": 7,
+      "survivors": [],
+      "total": 7
+    }
+  },
+  "python": "3.11.16 (main, Aug 12 2026, 23:03:19) [GCC 15.3.0]",
+  "simulation": [
+    [
+      "clean_v1",
+      4,
+      0,
+      17.00528604899955
+    ],
+    [
+      "directed_only_v1",
+      4,
+      0,
+      5.545518292999986
+    ],
+    [
+      "random_only_v1",
+      2,
+      0,
+      16.25102661100027
+    ],
+    [
+      "trojan_v1",
+      4,
+      1,
+      16.561725394999485
+    ]
+  ],
+  "source_validation": "1daded7",
+  "versions": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "make": "GNU Make 4.4.1",
+    "sby": "unknown SBY version",
+    "verilator": "Verilator 5.050 2026-07-01 rev v5.050",
+    "yosys": "Yosys 0.68+post (git sha1 v0.68, Release, GNU /nix/store/w88q44gqd1qg5wmkk7v0h97rpiqvam0l-gcc-wrapper-15.3.0/bin/g++ 15.3.0)",
+    "z3": "Z3 version 4.16.0 - 64 bit"
+  }
+}

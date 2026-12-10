@@ -1,0 +1,20 @@
+{
+  "format": "Yosys Witness Trace",
+  "generator": "smtbmc",
+  "clocks": [
+    {"path": ["\\clk"], "edge": "posedge", "offset": 0}
+  ],
+  "signals": [
+    {"path": ["\\clk"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\data_in"], "width": 8, "offset": 0, "init_only": false},
+    {"path": ["\\key"], "width": 32, "offset": 0, "init_only": false},
+    {"path": ["\\rst_n"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\u_gate", "\\cnt"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\was_count"], "width": 8, "offset": 0, "init_only": true},
+    {"path": ["\\was_reset"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\was_unlocked"], "width": 1, "offset": 0, "init_only": true}
+  ],
+  "steps": [
+    {"bits": "000000000000000000011011110101011011011111011101111000000010"}
+  ]
+}

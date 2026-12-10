@@ -1,0 +1,121 @@
+[
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "32",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "short",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.6792654400005631
+  },
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "32",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "repeat",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.6570294769999236
+  },
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "64",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "long",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 1.0296708020005099
+  },
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "128",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "b128",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 1.7583541209996838
+  },
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "256",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "b256",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 3.2490408339999703
+  },
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "512",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "b512",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 6.14005639700008
+  },
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/probe.py",
+      "--seed",
+      "0xc0ffee",
+      "--steps",
+      "1024",
+      "--trace"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "full",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 12.099116671000047
+  }
+]

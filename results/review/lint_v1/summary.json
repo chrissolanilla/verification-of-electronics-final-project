@@ -1,0 +1,10 @@
+{
+  "clean": {
+    "raw_warnings": 1,
+    "waived_warnings": 0
+  },
+  "trojan": {
+    "raw_warnings": 1,
+    "waived_warnings": 0
+  }
+}

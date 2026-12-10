@@ -1,0 +1,16 @@
+[
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "clean_bmc"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/formal_v1/scratch/formal",
+    "label": "clean_bmc",
+    "returncode": 1,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.12458034300016152
+  }
+]

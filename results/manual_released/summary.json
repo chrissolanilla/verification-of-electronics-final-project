@@ -1,0 +1,54 @@
+{
+  "detection_speed": null,
+  "found": 7,
+  "mutants": [
+    {
+      "desc": "gate ignores the key and is always unlocked",
+      "found": true,
+      "id": "key_always_ok",
+      "why": "test-failed"
+    },
+    {
+      "desc": "key check compares only the low 16 bits (near-miss keys unlock)",
+      "found": true,
+      "id": "key_compare_low16",
+      "why": "test-failed"
+    },
+    {
+      "desc": "unlocked is inverted (wrong key opens, right key locks)",
+      "found": true,
+      "id": "unlock_inverted",
+      "why": "test-failed"
+    },
+    {
+      "desc": "data_out always passes data_in (no masking while locked)",
+      "found": true,
+      "id": "data_leak_when_locked",
+      "why": "test-failed"
+    },
+    {
+      "desc": "data path inverted: outputs zero when unlocked, data when locked",
+      "found": true,
+      "id": "data_zero_when_unlocked",
+      "why": "test-failed"
+    },
+    {
+      "desc": "access_count is stuck (never advances while unlocked)",
+      "found": true,
+      "id": "count_never_increments",
+      "why": "test-failed"
+    },
+    {
+      "desc": "access_count advances every cycle, even while locked",
+      "found": true,
+      "id": "count_increments_when_locked",
+      "why": "test-failed"
+    }
+  ],
+  "pass": true,
+  "percent": 100.0,
+  "survivors": [],
+  "threshold": 90.0,
+  "tiers": null,
+  "total": 7
+}

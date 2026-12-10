@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="12648430" />
+    <testcase name="test_security_property" classname="test_smoke" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_smoke.py" lineno="47" time="0.030127286911010742" sim_time_ns="2106.001" ratio_time="69903.44023411917" />
+    <testcase name="test_access_count" classname="test_smoke" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_smoke.py" lineno="81" time="0.0014355182647705078" sim_time_ns="131.00099999999975" ratio_time="91256.93710413534" />
+    <testcase name="test_contract_corners" classname="test_final" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py" lineno="18" time="0.08489322662353516" sim_time_ns="3561.0009999999997" ratio_time="41946.8212203961" />
+    <testcase name="test_random_contract" classname="test_final" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py" lineno="50" time="10.852043390274048" sim_time_ns="10251.001" ratio_time="944.614818734256" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "make",
+      "-s",
+      "-C",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+      "SIM=icarus",
+      "SIM_BUILD=/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_clean/scratch/build",
+      "COCOTB_RESULTS_FILE=/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_clean/results.xml",
+      "MODULE=test_smoke,test_final"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "simulation",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 60,
+    "wall_seconds": 14.810604255999351
+  }
+]

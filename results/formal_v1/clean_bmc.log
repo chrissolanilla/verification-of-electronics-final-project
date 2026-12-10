@@ -1,0 +1,2 @@
+SBY  1:27:31 [gate_clean_bmc] Removing directory '/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/formal_v1/scratch/formal/gate_clean_bmc'.
+SBY  1:27:31 [gate_clean_bmc] ERROR: sby file syntax error: '[files]' section entry expects up to 2 arguments, 4 specified

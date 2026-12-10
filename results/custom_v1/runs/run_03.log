@@ -1,0 +1,61 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 12648430
+     0.00ns INFO     cocotb.regression                  Found test test_smoke.test_security_property
+     0.00ns INFO     cocotb.regression                  Found test test_smoke.test_access_count
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_contract_corners
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_random_contract
+     0.00ns INFO     cocotb.regression                  running test_security_property (1/4)
+                                                          Locked + zero output for wrong keys (incl. near-misses and the magic key).
+  2106.00ns INFO     cocotb.regression                  test_security_property passed
+  2106.00ns INFO     cocotb.regression                  running test_access_count (2/4)
+                                                          access_count increments only while unlocked.
+  2237.00ns INFO     cocotb.secure_gate                 secure_gate CLEAN smoke PASS: contract holds, no backdoor.
+  2237.00ns INFO     cocotb.regression                  test_access_count passed
+  2237.00ns INFO     cocotb.regression                  running test_contract_corners (3/4)
+                                                          F1–F6, P1–P3: deterministic comparator, payload, boundary and reset matrix.
+  2633.00ns INFO     cocotb.regression                  test_contract_corners failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py", line 29, in test_contract_corners
+                                                            await env.step(EXPECTED_KEY ^ ((1 << distance) - 1), payload)
+                                                          File "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/env/gate_env.py", line 63, in step
+                                                            self.scoreboard.combinational(pins)
+                                                          File "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/env/gate_env.py", line 35, in combinational
+                                                            assert out == (data if right else 0), f'F2 key={key:#010x}: data={data:#x}, out={out:#x}'
+                                                        AssertionError: F2 key=0xa5a51235: data=0x96, out=0x96
+                                                        assert 150 == 0
+  2633.00ns INFO     cocotb.regression                  running test_random_contract (4/4)
+                                                          F1–F4/F6, P1–P3: exactly STEPS prefix-stable constrained-random draws.
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/field_scalar_model.py:93: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  self.val.v = int(val)
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/value_scalar.py:80: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/variable_bound_expr_max_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.max_e.val())
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/expr_literal_model.py:42: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Const(int(self.val()), ctx_width)
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/expr_partselect_model.py:40: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Slice(
+  8359.00ns INFO     cocotb.regression                  test_random_contract failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py", line 62, in test_random_contract
+                                                            await env.step(key, data, rst_n)
+                                                          File "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/env/gate_env.py", line 63, in step
+                                                            self.scoreboard.combinational(pins)
+                                                          File "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/env/gate_env.py", line 35, in combinational
+                                                            assert out == (data if right else 0), f'F2 key={key:#010x}: data={data:#x}, out={out:#x}'
+                                                        AssertionError: F2 key=0x527aedcb: data=0x96, out=0x96
+                                                        assert 150 == 0
+  8359.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_smoke.test_security_property   PASS        2106.00           0.03      75070.82  **
+                                                        ** test_smoke.test_access_count        PASS         131.00           0.00     104938.51  **
+                                                        ** test_final.test_contract_corners    FAIL         396.00           0.01      45428.27  **
+                                                        ** test_final.test_random_contract     FAIL        5726.00           5.97        959.17  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=4 PASS=2 FAIL=2 SKIP=0                    8359.00           6.39       1308.97  **
+                                                        *******************************************************************************************
+                                                        

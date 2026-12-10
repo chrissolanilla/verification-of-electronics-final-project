@@ -1,0 +1,13 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="12648430" />
+    <testcase name="test_security_property" classname="test_smoke" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_smoke.py" lineno="47" time="0.028213977813720703" sim_time_ns="2106.001" ratio_time="74643.88800135207" />
+    <testcase name="test_access_count" classname="test_smoke" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_smoke.py" lineno="81" time="0.0013432502746582031" sim_time_ns="131.00099999999975" ratio_time="97525.38486048969" />
+    <testcase name="test_contract_corners" classname="test_final" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py" lineno="18" time="0.07887387275695801" sim_time_ns="3461.0009999999997" ratio_time="43880.196052560146">
+      <failure message="Test failed with RANDOM_SEED=12648430" />
+    </testcase>
+    <testcase name="test_random_contract" classname="test_final" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py" lineno="50" time="5.895349979400635" sim_time_ns="6121.001000000001" ratio_time="1038.2761025872644">
+      <failure message="Test failed with RANDOM_SEED=12648430" />
+    </testcase>
+  </testsuite>
+</testsuites>

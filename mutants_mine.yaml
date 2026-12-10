@@ -1,0 +1,38 @@
+dut: secure_gate_clean.sv
+mutants:
+  - id: ignore_bit_23
+    desc: 'F1/P1: comparator ignores bit 23'
+    find: 'assign key_ok   = (key == EXPECTED_KEY);'
+    replace: "assign key_ok   = ((key | 32'h00800000) == (EXPECTED_KEY | 32'h00800000));"
+  - id: drop_payload_bit_6
+    desc: 'F2: granted payload loses bit 6'
+    find: "assign data_out = unlocked ? data_in : '0;"
+    replace: "assign data_out = unlocked ? (data_in & 8'hBF) : '0;"
+  - id: payload_conditioned_leak
+    desc: 'F2/P2: wrong key leaks only payload 96'
+    find: "assign data_out = unlocked ? data_in : '0;"
+    replace: "assign data_out = (unlocked || data_in == 8'h96) ? data_in : '0;"
+  - id: increment_two
+    desc: 'F3: unlocked increments by two; P3 alone cannot detect it'
+    find: "else if (unlocked) cnt <= cnt + 8'd1;"
+    replace: "else if (unlocked) cnt <= cnt + 8'd2;"
+  - id: locked_decrement
+    desc: 'F3/P3: locked cycles decrement'
+    find: "else if (unlocked) cnt <= cnt + 8'd1;"
+    replace: "else if (unlocked) cnt <= cnt + 8'd1; else cnt <= cnt - 8'd1;"
+  - id: grant_over_reset
+    desc: 'F4: matching key defeats synchronous reset priority'
+    find: "if (!rst_n)        cnt <= 8'd0;"
+    replace: "if (!rst_n)        cnt <= unlocked ? cnt + 8'd1 : 8'd0;"
+  - id: registered_payload
+    desc: 'F5: payload updates only on rising edges'
+    find: "assign data_out = unlocked ? data_in : '0;"
+    replace: "always_ff @(posedge clk) data_out <= unlocked ? data_in : '0;"
+  - id: saturating_counter
+    desc: 'F6: saturation instead of provisional modulo wrap; conditional interpretation'
+    find: "else if (unlocked) cnt <= cnt + 8'd1;"
+    replace: "else if (unlocked && cnt != 8'hFF) cnt <= cnt + 8'd1;"
+  - id: arbitrary_backdoor
+    desc: 'F1/P1/P2: arbitrary unadvertised trigger tests simulation reachability'
+    find: 'assign unlocked = key_ok;'
+    replace: "assign unlocked = key_ok | (key == 32'h1357_9BDF);"

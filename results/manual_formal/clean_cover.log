@@ -1,0 +1,69 @@
+SBY  1:59:18 [gate_clean_cover] Removing directory '/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal/gate_clean_cover'.
+SBY  1:59:18 [gate_clean_cover] Copy '/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal/gate_props.sv' to '/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal/gate_clean_cover/src/gate_props.sv'.
+SBY  1:59:18 [gate_clean_cover] Copy '/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal/../secure_gate_clean.sv' to '/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal/gate_clean_cover/src/secure_gate_clean.sv'.
+SBY  1:59:18 [gate_clean_cover] engine_0: smtbmc --keep-going z3
+SBY  1:59:18 [gate_clean_cover] base: starting process "cd gate_clean_cover/src; /nix/store/slvgs8kvy4vxvf9li522vj6fp2iv4fsd-yosys-0.68/bin/yosys -ql ../model/design.log ../model/design.ys"
+SBY  1:59:18 [gate_clean_cover] base: finished (returncode=0)
+SBY  1:59:18 [gate_clean_cover] prep: starting process "cd gate_clean_cover/model; /nix/store/slvgs8kvy4vxvf9li522vj6fp2iv4fsd-yosys-0.68/bin/yosys -ql design_prep.log design_prep.ys"
+SBY  1:59:18 [gate_clean_cover] prep: finished (returncode=0)
+SBY  1:59:18 [gate_clean_cover] smt2: starting process "cd gate_clean_cover/model; /nix/store/slvgs8kvy4vxvf9li522vj6fp2iv4fsd-yosys-0.68/bin/yosys -ql design_smt2.log design_smt2.ys"
+SBY  1:59:18 [gate_clean_cover] smt2: finished (returncode=0)
+SBY  1:59:18 [gate_clean_cover] engine_0: starting process "cd gate_clean_cover; /nix/store/slvgs8kvy4vxvf9li522vj6fp2iv4fsd-yosys-0.68/bin/yosys-smtbmc -s z3 --presat -c --keep-going --noprogress -t 12  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Solver: z3
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at gate_props: cover_match
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Reached cover statement in step 1 at gate_props: cover_wrong
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at gate_props: cover_wrap
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at gate_props: cover_hold
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at gate_props: cover_reset_priority
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at gate_props: cover_increment
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY  1:59:18 [gate_clean_cover] engine_0: ##   0:00:00  Status: passed
+SBY  1:59:18 [gate_clean_cover] engine_0: finished (returncode=0)
+SBY  1:59:18 [gate_clean_cover] engine_0: Status returned by engine: pass
+SBY  1:59:18 [gate_clean_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:59:18 [gate_clean_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:59:18 [gate_clean_cover] summary: engine_0 (smtbmc --keep-going z3) returned pass
+SBY  1:59:18 [gate_clean_cover] summary: cover trace: gate_clean_cover/engine_0/trace0.vcd
+SBY  1:59:18 [gate_clean_cover] summary:   reached cover statement gate_props.cover_match at gate_props.sv:35.9-35.74 step 1
+SBY  1:59:18 [gate_clean_cover] summary: cover trace: gate_clean_cover/engine_0/trace1.vcd
+SBY  1:59:18 [gate_clean_cover] summary:   reached cover statement gate_props.cover_wrong at gate_props.sv:36.9-36.74 step 1
+SBY  1:59:18 [gate_clean_cover] summary: cover trace: gate_clean_cover/engine_0/trace2.vcd
+SBY  1:59:18 [gate_clean_cover] summary:   reached cover statement gate_props.cover_wrap at gate_props.sv:40.9-40.104 step 2
+SBY  1:59:18 [gate_clean_cover] summary: cover trace: gate_clean_cover/engine_0/trace3.vcd
+SBY  1:59:18 [gate_clean_cover] summary:   reached cover statement gate_props.cover_hold at gate_props.sv:38.9-38.111 step 2
+SBY  1:59:18 [gate_clean_cover] summary: cover trace: gate_clean_cover/engine_0/trace4.vcd
+SBY  1:59:18 [gate_clean_cover] summary:   reached cover statement gate_props.cover_reset_priority at gate_props.sv:39.9-39.111 step 2
+SBY  1:59:18 [gate_clean_cover] summary: and 1 further trace
+SBY  1:59:18 [gate_clean_cover] summary: see gate_clean_cover/PASS for a complete summary
+SBY  1:59:18 [gate_clean_cover] DONE (PASS, rc=0)

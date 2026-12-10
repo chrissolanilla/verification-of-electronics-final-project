@@ -1,0 +1,45 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 12648430
+     0.00ns INFO     cocotb.regression                  Found test test_smoke.test_security_property
+     0.00ns INFO     cocotb.regression                  Found test test_smoke.test_access_count
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_contract_corners
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_random_contract
+     0.00ns INFO     cocotb.regression                  running test_security_property (1/4)
+                                                          Locked + zero output for wrong keys (incl. near-misses and the magic key).
+  2106.00ns INFO     cocotb.regression                  test_security_property passed
+  2106.00ns INFO     cocotb.regression                  running test_access_count (2/4)
+                                                          access_count increments only while unlocked.
+  2237.00ns INFO     cocotb.secure_gate                 secure_gate CLEAN smoke PASS: contract holds, no backdoor.
+  2237.00ns INFO     cocotb.regression                  test_access_count passed
+  2237.00ns INFO     cocotb.regression                  running test_contract_corners (3/4)
+                                                          F1–F6, P1–P3: deterministic comparator, payload, boundary and reset matrix.
+  5798.00ns INFO     cocotb.secure_gate                 directed coverage 90/90 in 354 sampled edges
+  5798.00ns INFO     cocotb.regression                  test_contract_corners passed
+  5798.00ns INFO     cocotb.regression                  running test_random_contract (4/4)
+                                                          F1–F4/F6, P1–P3: exactly STEPS prefix-stable constrained-random draws.
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/field_scalar_model.py:93: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  self.val.v = int(val)
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/value_scalar.py:80: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/variable_bound_expr_max_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.max_e.val())
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/expr_literal_model.py:42: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Const(int(self.val()), ctx_width)
+/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/lib/python3.11/site-packages/vsc/model/expr_partselect_model.py:40: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Slice(
+ 16049.00ns INFO     cocotb.secure_gate                 random coverage 84/90; seed=0xc0ffee steps=1024 trace=acfcc17c0db5ae6ec03e167589a5bdff9e4127a7599c3a74ee40cc4ca5888b68
+ 16049.00ns INFO     cocotb.regression                  test_random_contract passed
+ 16049.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_smoke.test_security_property   PASS        2106.00           0.03      75329.47  **
+                                                        ** test_smoke.test_access_count        PASS         131.00           0.00     102243.77  **
+                                                        ** test_final.test_contract_corners    PASS        3561.00           0.08      45328.08  **
+                                                        ** test_final.test_random_contract     PASS       10251.00          10.42        983.95  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                   16049.00          10.88       1474.67  **
+                                                        *******************************************************************************************
+                                                        

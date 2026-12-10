@@ -1,0 +1,244 @@
+{
+  "samples": 0,
+  "bins": {
+    "C1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "C2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "C3": [
+      0,
+      0,
+      0
+    ],
+    "C4": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "C5": [
+      0,
+      0
+    ],
+    "C6": [
+      0,
+      0
+    ],
+    "C7": [
+      0,
+      0
+    ],
+    "C8": [
+      0,
+      0
+    ],
+    "X1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "X2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "X3": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "X4": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "first_hit": {
+    "C1": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "C2": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "C3": [
+      null,
+      null,
+      null
+    ],
+    "C4": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "C5": [
+      null,
+      null
+    ],
+    "C6": [
+      null,
+      null
+    ],
+    "C7": [
+      null,
+      null
+    ],
+    "C8": [
+      null,
+      null
+    ],
+    "X1": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "X2": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "X3": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "X4": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hit": 0,
+  "total": 90,
+  "curve": [],
+  "library": {
+    "namespace": "gate_random_0",
+    "hit": 0,
+    "total": 90,
+    "counts_agree": true
+  }
+}

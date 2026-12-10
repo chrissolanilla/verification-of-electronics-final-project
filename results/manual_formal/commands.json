@@ -1,0 +1,100 @@
+[
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "clean_bmc"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "clean_bmc",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.32141961499928584
+  },
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "clean_prove"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "clean_prove",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.322847376000027
+  },
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "clean_cover"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "clean_cover",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.3179667550002705
+  },
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "trojan_bmc"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "trojan_bmc",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.32751910499973746
+  },
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "trojan_p3"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "trojan_p3",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.2953743480002231
+  },
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "mine_bmc"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "mine_bmc",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.3250958799999353
+  },
+  {
+    "command": [
+      "sby",
+      "-f",
+      "gate.sby",
+      "mine_p3"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_formal/scratch/formal",
+    "label": "mine_p3",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.29966533000060736
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "command": [
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/.venv/bin/python",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/capture_phase2.py",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_released/runs",
+      "--tb",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+      "--sim",
+      "icarus",
+      "--pool",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/mutants_released.yaml",
+      "--dut-dir",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+      "--timeout",
+      "60",
+      "--json",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/results/manual_released/course.json"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "mutations",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 1200,
+    "wall_seconds": 50.86361639900042
+  }
+]

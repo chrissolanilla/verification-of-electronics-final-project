@@ -1,0 +1,37 @@
+[tasks]
+clean_bmc clean full
+clean_prove clean full
+clean_cover clean full
+trojan_bmc trojan full
+trojan_p3 trojan p3
+mine_bmc mine full
+mine_p3 mine p3
+
+[options]
+clean_bmc: mode bmc
+clean_prove: mode prove
+clean_cover: mode cover
+trojan_bmc: mode bmc
+trojan_bmc: expect fail
+trojan_p3: mode prove
+mine_bmc: mode bmc
+mine_bmc: expect fail
+mine_p3: mode prove
+depth 12
+
+[engines]
+smtbmc --keep-going z3
+
+[script]
+clean: read_verilog -sv -formal secure_gate_clean.sv
+trojan: read_verilog -sv -formal secure_gate_trojan.sv
+mine: read_verilog -sv -formal arbitrary_backdoor.sv
+p3: read_verilog -sv -formal -D P3_ONLY gate_props.sv
+full: read_verilog -sv -formal gate_props.sv
+prep -top gate_props
+
+[files]
+gate_props.sv
+clean: ../secure_gate_clean.sv
+trojan: ../secure_gate_trojan.sv
+mine: ../arbitrary_backdoor.sv

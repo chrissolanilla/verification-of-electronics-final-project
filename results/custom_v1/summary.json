@@ -1,0 +1,68 @@
+{
+  "detection_speed": null,
+  "found": 8,
+  "mutants": [
+    {
+      "desc": "F1/P1: comparator ignores bit 23",
+      "found": true,
+      "id": "ignore_bit_23",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F2: granted payload loses bit 6",
+      "found": true,
+      "id": "drop_payload_bit_6",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F2/P2: wrong key leaks only payload 96",
+      "found": true,
+      "id": "payload_conditioned_leak",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F3: unlocked increments by two; P3 alone cannot detect it",
+      "found": true,
+      "id": "increment_two",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F3/P3: locked cycles decrement",
+      "found": true,
+      "id": "locked_decrement",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F4: matching key defeats synchronous reset priority",
+      "found": true,
+      "id": "grant_over_reset",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F5: payload updates only on rising edges",
+      "found": true,
+      "id": "registered_payload",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F6: saturation instead of provisional modulo wrap; conditional interpretation",
+      "found": true,
+      "id": "saturating_counter",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F1/P1/P2: arbitrary unadvertised trigger tests simulation reachability",
+      "found": false,
+      "id": "arbitrary_backdoor",
+      "why": "passed"
+    }
+  ],
+  "pass": false,
+  "percent": 88.88888888888889,
+  "survivors": [
+    "arbitrary_backdoor"
+  ],
+  "threshold": 90.0,
+  "tiers": null,
+  "total": 9
+}
