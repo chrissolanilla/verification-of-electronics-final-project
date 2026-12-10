@@ -1,193 +1,74 @@
 # secure_gate — Hardware Security Verification
 
-EEE 5703 — Verification and Validation of Digital Systems
+The access gate releases an eight-bit payload only when a 32-bit key matches
+EXPECTED_KEY. Verification checks authorization, masking, synchronous reset and
+the access counter with cocotb, PyVSC, cocotb-coverage and SymbiYosys.
 
-This project verifies a hardware access gate that compares a 32-bit key against an expected value. When the correct key is provided, the gate releases an 8-bit payload and increments an access counter. Otherwise, the output should remain masked.
+## Run this snapshot
 
-The verification environment uses cocotb for simulation, PyVSC for constrained-random stimulus, cocotb-coverage for functional coverage, and SymbiYosys for formal verification.
-
-The main objective is to verify the functional behavior of the gate and determine whether the verification methods can detect unauthorized access and hardware Trojans.
-
-## Running the project
-
-From the root of the CRAFT course repository:
+Activate the course cocotb environment, then run from this directory:
 
 ```bash
-nix develop
-make -s -C code/capstone/trojan SIM=icarus
+make -s SIM=icarus
+SEED=0xC0FFEE STEPS=1024 GATE_RUN_DIR=run_output make -s SIM=icarus
 ```
 
-The default simulation runs the original smoke tests, directed corner-case tests, and 1,024 constrained-random transactions.
+The default Makefile discovers `test_smoke.py` and `test_final.py` at the root.
+Helpers live in `env/`; `env/gate_env.py` separates driver, monitor and independent
+scoreboard. Directed tests exercise comparator bits, payloads, reset priority,
+counter boundaries and subcycle combinational behavior. The random generator
+uses fixed nested prefixes. Configuration is SEED=0xC0FFEE, STEPS=1024 and
+GATE_DIRECTED=1; outputs go to GATE_RUN_DIR (default run_output).
 
-To run the simulation and save its results:
+## Results and interpretation
 
-```bash
-python code/capstone/trojan/regression.py clean \
-    --seed 0xC0FFEE \
-    --steps 1024 \
-    --output code/capstone/trojan/results/reproduce_clean
-```
+Clean simulation passes 4/4. Directed and combined coverage are 90/90;
+random coverage is 84/90. `coverage.yml` has separate directed/random 90-bin
+scopes; their union is 90 bins, not 180. `lint.log` records the filename warnings
+waived by `lint_waivers.vlt`. Released simulation finds 7/7 and custom simulation
+8/9. Formal exposes the custom arbitrary-key backdoor that simulation misses.
+Gradescope submission 455478228 earned 10/10 autograder credit with 18/20 hidden:
+standard 8/8, hard 8/8, very hard 2/4. Its clean baseline passed 4/4; released 7/7
+was independently confirmed. Remote speed was 74.1/100, ungraded; median first
+failure 2.3 us simulated, clean runtime 16.0 us simulated / 20.8 s wall-clock.
+The two hidden survivors' implementations and causes are unknown.
 
-Each regression run requires a new output directory so previous results are not overwritten.
+Coverage classes do not enumerate every key or history. Overflow is provisionally
+modulo 256; non-default parameters, X/Z behavior, physical transients and side
+channels are outside the assurance claim. Read `vplan.md`, `closure.md`,
+`FINDINGS.md`, `strategies.md` and `proofs.md` for traceability and limitations.
 
-## Results
+## Snapshot contents and reproduction scope
 
-| Test                      | Result                                       |
-| ------------------------- | -------------------------------------------- |
-| Clean simulation          | 4/4 passing                                  |
-| Simulation runtime        | 14.89 seconds                                |
-| Directed coverage         | 90/90                                        |
-| Random coverage           | 84/90                                        |
-| Combined coverage         | 90/90                                        |
-| Released mutants          | 7/7 detected                                 |
-| Custom mutants            | 8/9 detected                                 |
-| Clean formal verification | Passed BMC and induction                     |
-| Formal cover properties   | 6/6 reached                                  |
-| Trojan verification       | P1 and P2 violations detected                |
-| Lint                      | No remaining warnings after filename waivers |
-| Hidden mutants            | Pending                                      |
+`PACKAGE_MANIFEST.json` identifies preview versus final contents and fingerprints.
+A preview carries the working testbench and documentation for autograder checks;
+it is not a complete final submission. A final snapshot additionally includes
+REPORT.pdf, REPORT.tex and selected raw coverage, mutation, formal and lint
+evidence under results/. It is refused by the packager until the report exists.
+The graduate study is a separate Webcourses deliverable.
 
-The directed tests reach full functional coverage after 354 sampled edges. The random tests cover 84 of the same 90 bins using the default seed and transaction count.
+This is a snapshot of the track directory, not the complete development
+repository. Historical paths mentioned in the technical documents are evidence
+references in that repository; only the manifest's selected evidence is included.
+Development-root regression and audit commands require the full course checkout,
+its code/lib tools and Git metadata. Use the direct make command above here.
+The snapshot Makefile also needs the standard cocotb simulator makefiles.
+`build_report.py` is provided as report-build source; it also requires the full
+development repository, Git and LaTeX tools. The ready-built REPORT.pdf and its
+generated dashboard/build record are included in the final snapshot.
 
-Although the simulation achieves full combined coverage, one custom mutant survives. This mutant introduces an additional unauthorized key that is not generated by the test suite. Formal verification detects the backdoor without requiring the triggering key to be supplied explicitly.
+## Starter and guide provenance
 
-## Project structure
+RTL, SPEC, `test_smoke.py` and the released pool are retained unchanged. The
+Makefile's MODULE selects smoke and final tests. The printed guide examples were
+reconstructed in the development repository because the guide ZIP was unavailable;
+the current `test_final.py`, `env/` and `probe.py` replace those examples with the
+expanded contract, generator and 90-bin model. The custom pool and `formal/` extend
+the examples to nine faults and full-contract BMC/induction/cover tasks. Optional
+simulation SVA and pyuvm examples are not selected strategies. Baseline provenance
+and historical examples remain in the full repository, outside this snapshot.
 
-| File                   | Description                                             |
-| ---------------------- | ------------------------------------------------------- |
-| `test_smoke.py`        | Original instructor-provided smoke tests                |
-| `test_final.py`        | Directed and constrained-random tests                   |
-| `env/gate_env.py`      | Driver, monitor, scoreboard, and simulation environment |
-| `env/stimulus.py`      | Constrained-random key and payload generator            |
-| `env/coverage.py`      | Functional coverage points and crosses                  |
-| `formal/gate_props.sv` | Formal properties for the access gate                   |
-| `formal/gate.sby`      | SymbiYosys configuration                                |
-| `mutants_mine.yaml`    | Nine additional mutations                               |
-| `regression.py`        | Runs verification experiments and saves results         |
-| `audit.py`             | Checks experimental results against the saved evidence  |
-| `package.py`           | Creates the submission archive                          |
-
-## Verification approach
-
-The simulation environment separates driving inputs, monitoring outputs, and checking expected behavior.
-
-The scoreboard calculates the expected access counter independently of the DUT. In particular, it determines whether the counter should increment from the supplied key rather than trusting the DUT's `unlocked` signal.
-
-The directed tests exercise all 32 individual comparator bits, payload patterns, counter boundaries, reset priority, and combinational behavior.
-
-The constrained-random generator varies the Hamming distance between the supplied key and the expected key. This makes it possible to test correct keys, near-matches, and more general incorrect keys without relying on uniform 32-bit random sampling.
-
-Formal verification checks authorization, data masking, payload forwarding, counter increments, counter retention, and reset behavior.
-
-## Running individual experiments
-
-The following commands are intended to be run from the root of the full course repository.
-
-Released mutations:
-
-```bash
-python code/capstone/trojan/regression.py mutate \
-    --pool code/capstone/trojan/mutants_released.yaml \
-    --output code/capstone/trojan/results/reproduce_released
-```
-
-Custom mutations:
-
-```bash
-python code/capstone/trojan/regression.py mutate \
-    --pool code/capstone/trojan/mutants_mine.yaml \
-    --output code/capstone/trojan/results/reproduce_custom
-```
-
-Formal verification:
-
-```bash
-python code/capstone/trojan/regression.py formal \
-    --output code/capstone/trojan/results/reproduce_formal
-```
-
-Lint:
-
-```bash
-python code/capstone/trojan/regression.py lint \
-    --output code/capstone/trojan/results/reproduce_lint
-```
-
-Directed-only simulation:
-
-```bash
-python code/capstone/trojan/regression.py clean \
-    --steps 0 \
-    --output code/capstone/trojan/results/reproduce_directed
-```
-
-Random-only simulation:
-
-```bash
-python code/capstone/trojan/regression.py clean \
-    --directed 0 \
-    --modules test_final \
-    --output code/capstone/trojan/results/reproduce_random
-```
-
-Stimulus reproducibility:
-
-```bash
-python code/capstone/trojan/regression.py probe \
-    --output code/capstone/trojan/results/reproduce_probe
-```
-
-The regression script saves simulation logs, JUnit results, coverage reports, commands, seeds, and toolchain information.
-
-## Configuration
-
-| Variable        | Default      | Description                           |
-| --------------- | ------------ | ------------------------------------- |
-| `SEED`          | `0xC0FFEE`   | Random stimulus seed                  |
-| `STEPS`         | `1024`       | Number of random transactions         |
-| `GATE_DIRECTED` | `1`          | Enables the additional directed tests |
-| `GATE_RUN_DIR`  | `run_output` | Directory for simulation results      |
-
-The same seed produces the same transaction sequence. Increasing the transaction budget preserves the prefix of the original sequence.
-
-Directed and random coverage are collected separately using cocotb-coverage. Each uses the same model of 54 coverpoint bins and 36 cross bins. The combined report represents the union of the two coverage sets, rather than adding their denominators together.
-
-## Limitations
-
-The verification environment targets the default configuration of the access gate.
-
-The specification does not explicitly define counter overflow, so the tests assume modulo-256 behavior. This interpretation is also used by the formal increment property.
-
-The formal wraparound cover starts from an unconstrained counter state. The directed simulation additionally tests wraparound by incrementing the counter from reset.
-
-The verification does not address physical timing, side-channel leakage, unknown logic values, or non-default parameter configurations.
-
-## Toolchain
-
-The project was tested using:
-
--   Python 3.11.16
--   cocotb 1.9.2
--   cocotb-coverage 1.2.0
--   PyVSC 0.9.5.27214109393
--   Icarus Verilog 13.0
--   Verilator 5.050
--   Yosys
--   SymbiYosys
--   Z3
-
-Exact tool versions and experimental configurations are recorded alongside the results.
-
-## Documentation
-
--   `vplan.md` — Verification plan and feature traceability
--   `closure.md` — Functional coverage analysis
--   `FINDINGS.md` — Mutation results and remaining risks
--   `strategies.md` — Verification methods and their effectiveness
--   `proofs.md` — Formal properties, proofs, and counterexamples
--   `CONTRIBUTIONS.md` — Project contributions and independent validation
--   `ai_log.md` — AI assistance and development record
-
-The original RTL, specification, smoke tests, and released mutation pool were retained from the course starter project. The instructor's worked examples were used as the foundation for the expanded verification environment.
-
-The full development repository contains the historical experiments and reproduction scripts. The Gradescope submission contains the testbench and selected supporting evidence.
+The supplied RTL, SPEC, smoke tests and released mutations are instructor
+material. Expanded verification and automation are AI-assisted; the student's
+design choices, review, independent validation and packaging work are recorded
+in `CONTRIBUTIONS.md` and `ai_log.md`. Human attestations remain for the student.

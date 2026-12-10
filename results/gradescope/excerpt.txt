@@ -1,0 +1,4 @@
+    found / total = 18 / 20 (90.0%) on the hidden pool, which meets the full-credit threshold (5%). By difficulty: standard 8/8 · hard 8/8 · very hard 2/4. Baseline: 4 test(s) passed on the clean secure_gate_clean.sv. Detection speed 74.1/100 (reported, not graded). Per-mutant rows appear when grades are published. Deliverables: fix vplan.md, FINDINGS.md, REPORT.pdf (see their rows; checked, not scored). Graded by hand, not by this autograder: Plan 10 · Environment 10 · Coverage closure 15 · Survivor analysis 10 · Method one 15 · Method two 15 · Sign-off report 10 · Team 5.
+        ✓ Released found/total 7/7 (released, full suite): matches; the grader's run of your suite on the released pool found 7/7.
+    Median time to the first failure: 2.3 us of simulated time.
+    Your clean run: 16.0 us of simulated time, 20.8 s on the grader.

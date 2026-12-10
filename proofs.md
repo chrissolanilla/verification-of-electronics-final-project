@@ -59,4 +59,4 @@ P3 does not fail because the backdoors change authorization, not counter consist
 
 ## Limits and provenance
 
-Only the selected custom survivor receives formal negative-control evaluation; no unrun pool proofs are implied. The initial `results/formal_v1/clean_bmc.log` is a retained SBY configuration syntax error, not a design failure or proof result. Task tags corrected that error before the authoritative v2 run. Phase 1's weaker guide proofs and counterexamples remain unchanged under `baseline/evidence/phase1_complete/`.
+Only the selected custom survivor receives formal negative-control evaluation; no unrun pool proofs are implied. The retained `results/formal_v1/clean_bmc.log` is a configuration syntax error and is excluded from proof results. The authoritative results are under `results/formal_v2/`, with same-source revalidation under `results/review/formal_v2/`. The original guide proofs and counterexamples remain separate under `baseline/evidence/phase1_complete/` in the development repository. Submission snapshots include selected proof logs and counterexamples listed in their package manifest.

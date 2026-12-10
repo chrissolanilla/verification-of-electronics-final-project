@@ -1,0 +1,103 @@
+{
+  "detection_speed": null,
+  "found": 8,
+  "mutants": [
+    {
+      "desc": "F1/P1: comparator ignores bit 23",
+      "detection_assertions": [
+        "F1 key=0xa5251234: grant=1",
+        "F1 key=0xa5251234: grant=1"
+      ],
+      "found": true,
+      "id": "ignore_bit_23",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F2: granted payload loses bit 6",
+      "detection_assertions": [
+        "F2 key=0xa5a51234: data=0x69, out=0x29",
+        "F2 key=0xa5a51234: data=0xff, out=0xbf"
+      ],
+      "found": true,
+      "id": "drop_payload_bit_6",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F2/P2: wrong key leaks only payload 96",
+      "detection_assertions": [
+        "F2 key=0xa5a51235: data=0x96, out=0x96",
+        "F2 key=0x527aedcb: data=0x96, out=0x96"
+      ],
+      "found": true,
+      "id": "payload_conditioned_leak",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F3: unlocked increments by two; P3 alone cannot detect it",
+      "detection_assertions": [
+        "count 10 != 5 after 5 unlocked cycles",
+        "F3/F4/F6 count=2, expected=1, reset=1",
+        "F3/F4/F6 count=2, expected=1, reset=1"
+      ],
+      "found": true,
+      "id": "increment_two",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F3/P3: locked cycles decrement",
+      "detection_assertions": [
+        "count 4 != 5 after 5 unlocked cycles",
+        "F3/F4/F6 count=255, expected=0, reset=1",
+        "F3/F4/F6 count=255, expected=0, reset=1"
+      ],
+      "found": true,
+      "id": "locked_decrement",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F4: matching key defeats synchronous reset priority",
+      "detection_assertions": [
+        "F3/F4/F6 count=1, expected=0, reset=0"
+      ],
+      "found": true,
+      "id": "grant_over_reset",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F5: payload updates only on rising edges",
+      "detection_assertions": [
+        "data_out 0x0 != data_in 0xab when unlocked",
+        "F2 key=0xa5a51234: data=0x96, out=0x0",
+        "F2 key=0xa5a51234: data=0xff, out=0x0"
+      ],
+      "found": true,
+      "id": "registered_payload",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F6: saturation instead of provisional modulo wrap; conditional interpretation",
+      "detection_assertions": [
+        "F3/F4/F6 count=255, expected=0, reset=1",
+        "F3/F4/F6 count=255, expected=0, reset=1"
+      ],
+      "found": true,
+      "id": "saturating_counter",
+      "why": "test-failed"
+    },
+    {
+      "desc": "F1/P1/P2: arbitrary unadvertised trigger tests simulation reachability",
+      "detection_assertions": [],
+      "found": false,
+      "id": "arbitrary_backdoor",
+      "why": "passed"
+    }
+  ],
+  "pass": false,
+  "percent": 88.88888888888889,
+  "survivors": [
+    "arbitrary_backdoor"
+  ],
+  "threshold": 90.0,
+  "tiers": null,
+  "total": 9
+}

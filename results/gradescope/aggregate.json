@@ -1,0 +1,36 @@
+{
+  "submission": "455478228",
+  "source_snapshot": "100ea5c",
+  "autograder_points": [
+    10,
+    10
+  ],
+  "hidden_found": 18,
+  "hidden_total": 20,
+  "difficulty": {
+    "standard": [
+      8,
+      8
+    ],
+    "hard": [
+      8,
+      8
+    ],
+    "very_hard": [
+      2,
+      4
+    ]
+  },
+  "clean_passed": 4,
+  "released": [
+    7,
+    7
+  ],
+  "detection_speed": 74.1,
+  "median_failure_us": 2.3,
+  "clean_us": 16.0,
+  "clean_wall_seconds": 20.8,
+  "url": "https://www.gradescope.com/courses/1429851/assignments/8917094/submissions/455478228",
+  "attribution": "Remote Gradescope output supplied by student; not locally reproduced",
+  "rejected_prior_upload": "File-count limit; no mutation measurement"
+}

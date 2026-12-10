@@ -17,7 +17,7 @@ coverage 90/90; scopes={'directed': 90, 'random': 84}
 surviving mutants: arbitrary_backdoor
 ```
 
-The clean four-test suite passes in 17.01 seconds including build, under the 30-second local target and 60-second grading limit. `results/probe_v2` verifies repeatability and nested prefixes at 32/64/128/256/512/1024 draws in separate processes; clean and random-only simulation traces match the full probe. `closure.md` and `FINDINGS.md` trace per-bin and per-bug evidence.
+The original clean four-test run passes in 17.01 seconds including build; revalidation takes 14.89 seconds, under the 30-second local target and 60-second grading limit. `results/probe_v2` verifies repeatability and nested prefixes at 32/64/128/256/512/1024 draws in separate processes; clean and random-only simulation traces match the full probe. `closure.md` and `FINDINGS.md` trace per-bin and per-bug evidence. Gradescope independently confirms clean 4/4 and released 7/7, with hidden 18/20. Its aggregate result is separate from local mutation measurements and does not identify the hidden survivors' causes.
 
 **Limit:** coverage closure is a scenario count, not exhaustive input enumeration. The arbitrary trigger survives; class shaping does not make every wrong key likely. A single seed and hand-written pool do not predict hidden performance. Gradescope supplies hidden score/speed separately.
 

@@ -1,0 +1,15 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="12648430" />
+    <testcase name="test_security_property" classname="test_smoke" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_smoke.py" lineno="47" time="0.0286865234375" sim_time_ns="2106.001" ratio_time="73414.2986893617">
+      <failure message="Test failed with RANDOM_SEED=12648430" />
+    </testcase>
+    <testcase name="test_access_count" classname="test_smoke" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_smoke.py" lineno="81" time="0.001474142074584961" sim_time_ns="131.00099999999975" ratio_time="88865.92565162525" />
+    <testcase name="test_contract_corners" classname="test_final" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py" lineno="21" time="0.0006322860717773438" sim_time_ns="16.001000000000204" ratio_time="25306.583070890218">
+      <failure message="Test failed with RANDOM_SEED=12648430" />
+    </testcase>
+    <testcase name="test_random_contract" classname="test_final" file="/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/test_final.py" lineno="55" time="0.05294179916381836" sim_time_ns="46.00099999999975" ratio_time="868.8975578192644">
+      <failure message="Test failed with RANDOM_SEED=12648430" />
+    </testcase>
+  </testsuite>
+</testsuites>

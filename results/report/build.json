@@ -1,0 +1,25 @@
+{
+  "pages": 4,
+  "command": [
+    "pdflatex",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-output-directory=/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/scratch/core_report",
+    "REPORT.tex"
+  ],
+  "overfull_pt": [
+    "1.90463"
+  ],
+  "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)",
+  "source_revision": "74a131c0cfb080571e3221de58a0a79217e69dd8",
+  "evidence_sha256": {
+    "results/review/audit/AUDIT.json": "39e7d4eeeda8e5ecf1bd984b00769c1b39cf0cd2d3ea9ab45c9f562bc858615d",
+    "results/review/clean_v1/summary.json": "5a414eebf3b60d269ea14d337b2a58eb67647d8acb6108bff8e33811549582a9",
+    "results/review/clean_v1/directed.json": "1d42aaafdbe81bb02d350d8d41997e97cd8665ca01980d866c6b9d35c17c710b",
+    "results/gradescope/aggregate.json": "3f51beb8457c6fe21616d67a22db1dbf8ab5c699a361ec5f71525f18b04ac8d6"
+  },
+  "tex_sha256": "d002b6704b579187927fc8cd73274c347dc993caf4edd67b470c5cd94e2bd9ac",
+  "table_sha256": "de423b1e1ed29827b4f0b5844f255797ac48e867ea08e17c897bd98e0185a867",
+  "pdf_sha256": "ffb870dc0959c7174345b75a81b850eaf3d07cefa9b9eb58880e3672102a401d",
+  "source_date_epoch": "1796860800"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "command": [
+      "verilator",
+      "--lint-only",
+      "-Wall",
+      "--top-module",
+      "secure_gate",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/secure_gate_clean.sv"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "clean_raw",
+    "returncode": 1,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.06078638300004968
+  },
+  {
+    "command": [
+      "verilator",
+      "--lint-only",
+      "-Wall",
+      "--top-module",
+      "secure_gate",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/lint_waivers.vlt",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/secure_gate_clean.sv"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "clean_waived",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.06146238900055323
+  },
+  {
+    "command": [
+      "verilator",
+      "--lint-only",
+      "-Wall",
+      "--top-module",
+      "secure_gate",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/secure_gate_trojan.sv"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "trojan_raw",
+    "returncode": 1,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.06181391599966446
+  },
+  {
+    "command": [
+      "verilator",
+      "--lint-only",
+      "-Wall",
+      "--top-module",
+      "secure_gate",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/lint_waivers.vlt",
+      "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan/secure_gate_trojan.sv"
+    ],
+    "cwd": "/home/bustopher/verificationElectronics/hw1/craft-vv-final/code/capstone/trojan",
+    "label": "trojan_waived",
+    "returncode": 0,
+    "timed_out": false,
+    "timeout": 120,
+    "wall_seconds": 0.06215370300014911
+  }
+]

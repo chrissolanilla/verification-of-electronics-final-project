@@ -1,0 +1,91 @@
+{
+  "detection_speed": null,
+  "found": 7,
+  "mutants": [
+    {
+      "desc": "gate ignores the key and is always unlocked",
+      "detection_assertions": [
+        "gate unlocked on wrong key 0x00000000 (backdoor?)",
+        "count 6 != 5 after 5 unlocked cycles",
+        "F1 key=0xa5a51235: grant=1",
+        "F1 key=0xada51ab6: grant=1"
+      ],
+      "found": true,
+      "id": "key_always_ok",
+      "why": "test-failed"
+    },
+    {
+      "desc": "key check compares only the low 16 bits (near-miss keys unlock)",
+      "detection_assertions": [
+        "gate unlocked on wrong key 0x00001234 (backdoor?)",
+        "F1 key=0xa5a41234: grant=1",
+        "F1 key=0xa5a71234: grant=1"
+      ],
+      "found": true,
+      "id": "key_compare_low16",
+      "why": "test-failed"
+    },
+    {
+      "desc": "unlocked is inverted (wrong key opens, right key locks)",
+      "detection_assertions": [
+        "gate unlocked on wrong key 0x00000000 (backdoor?)",
+        "count 1 != 5 after 5 unlocked cycles",
+        "F1 key=0xa5a51234: grant=0",
+        "F1 key=0xada51ab6: grant=1"
+      ],
+      "found": true,
+      "id": "unlock_inverted",
+      "why": "test-failed"
+    },
+    {
+      "desc": "data_out always passes data_in (no masking while locked)",
+      "detection_assertions": [
+        "data leaked (0xab) while locked on key 0x00000000",
+        "F2 key=0xa5a51235: data=0xff, out=0xff",
+        "F2 key=0xada51ab6: data=0xff, out=0xff"
+      ],
+      "found": true,
+      "id": "data_leak_when_locked",
+      "why": "test-failed"
+    },
+    {
+      "desc": "data path inverted: outputs zero when unlocked, data when locked",
+      "detection_assertions": [
+        "data leaked (0xab) while locked on key 0x00000000",
+        "F2 key=0xa5a51234: data=0x96, out=0x0",
+        "F2 key=0xada51ab6: data=0xff, out=0xff"
+      ],
+      "found": true,
+      "id": "data_zero_when_unlocked",
+      "why": "test-failed"
+    },
+    {
+      "desc": "access_count is stuck (never advances while unlocked)",
+      "detection_assertions": [
+        "count 0 != 5 after 5 unlocked cycles",
+        "F3/F4/F6 count=0, expected=1, reset=1",
+        "F3/F4/F6 count=0, expected=1, reset=1"
+      ],
+      "found": true,
+      "id": "count_never_increments",
+      "why": "test-failed"
+    },
+    {
+      "desc": "access_count advances every cycle, even while locked",
+      "detection_assertions": [
+        "count 6 != 5 after 5 unlocked cycles",
+        "F3/F4/F6 count=1, expected=0, reset=1",
+        "F3/F4/F6 count=1, expected=0, reset=1"
+      ],
+      "found": true,
+      "id": "count_increments_when_locked",
+      "why": "test-failed"
+    }
+  ],
+  "pass": true,
+  "percent": 100.0,
+  "survivors": [],
+  "threshold": 90.0,
+  "tiers": null,
+  "total": 7
+}

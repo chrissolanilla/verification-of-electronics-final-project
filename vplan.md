@@ -1,8 +1,8 @@
 # Verification plan — secure_gate
 
-**Author:** Individual EEE 5703 project; student identity pending confirmation in CONTRIBUTIONS.md. **Spec version:** supplied Track C SPEC.md, baseline SHA-256 manifest; November final packet takes precedence over old milestone prose. **Date:** 2026-12-10
+**Author:** Christopher Solanilla. **Spec version:** supplied Track C SPEC.md, baseline SHA-256 manifest; November final packet takes precedence over old milestone prose. **Date:** 2026-12-10
 
-Approved after student Phase 1 review, before Phase 2 implementation. The fixed 90-bin model and closure target below were implemented without denominator changes. Phase 2 measurements are in closure/FINDINGS/proofs; the smoke and reconstructed instructor baseline remain separate under `baseline/`.
+The fixed 90-bin model and closure target were defined before implementation and retained without denominator changes. Measurements are in closure/FINDINGS/proofs; the reconstructed instructor baseline remains separate under `baseline/`.
 
 ## 1. Scope
 
@@ -28,7 +28,7 @@ Approved after student Phase 1 review, before Phase 2 implementation. The fixed 
 
 ## 3. Coverage model
 
-Default configuration only. Sample from observed input pins and pre-edge reference count; scoreboard owns reference state. Separate traffic samples (`rst_n=1`) from reset-edge samples. Initial reset is accounted separately from mid-traffic reset coverage. Freeze definitions before Phase 2 experiments; meaningful changes require an explicit plan revision and fresh evidence.
+Default configuration only. Sample from observed input pins and pre-edge reference count; scoreboard owns reference state. Separate traffic samples (`rst_n=1`) from reset-edge samples. Initial reset is accounted separately from mid-traffic reset coverage. Definitions are fixed before measurement; meaningful changes require an explicit plan revision and fresh evidence.
 
 | ID | Coverpoint | Bins | Why these bins |
 |----|-----------|------|----------------|
@@ -58,14 +58,17 @@ Total: **54 coverpoint bins + 36 cross cells = 90 equally weighted bins**. Prima
 
 | Test | Features | Kind | Pass criterion |
 |------|----------|------|----------------|
-| `test_smoke.test_security_property` (supplied) | F1,F2,P1,P2 | directed + fixed random | original checks pass on clean; known trojan key fails on trojan |
-| `test_smoke.test_access_count` (supplied) | F3,P3 | directed | original 5/hold/2 checks pass |
-| `baseline/guide/test_final.test_first_steps` (baseline only) | F1–F3,P1–P3 | directed | 4 guide steps checked, final count 2 |
-| `baseline/guide/test_final.test_random_keys` (baseline only) | F1–F3,F6,P1–P3 | random | 2,000 guide steps checked, baseline coverage exported; no final closure claim |
-| Planned `test_final.test_contract_corners` | F1–F6,P1–P3 | directed | every single-bit mismatch; extreme and walking-bit payloads; same-cycle updates; exact wrap and locked hold; four mid-traffic reset cells; no mismatches |
-| Planned `test_final.test_random_contract` | F1–F4,F6,P1–P3 | constrained random | exactly STEPS draws from fixed seed, each output/counter checked; report bins and trace checksum |
-| Planned formal clean tasks | F1–F4,P1–P3; qualified F6 | bounded + induction + cover | explicit BMC and induction PASS; matching/wrong keys, nonzero payload and counter activity covers reached |
-| Planned negative-variant runs, separate command | P1,P2 | simulation + formal | trojan and arbitrary custom backdoor fail P1/P2 with decoded saved traces; failures classified as expected |
+| test_security_property | F1,F2,P1,P2 | directed + fixed random | supplied `test_smoke.py`: original checks pass on clean; known trojan key fails on trojan |
+| test_access_count | F3,P3 | directed | supplied `test_smoke.py`: original 5/hold/2 checks pass |
+| test_contract_corners | F1–F6,P1–P3 | directed | `test_final.py`: every single-bit mismatch; extreme and walking-bit payloads; same-cycle updates; exact wrap and locked hold; four mid-traffic reset cells; no mismatches |
+| test_random_contract | F1–F4,F6,P1–P3 | constrained random | `test_final.py`: exactly STEPS draws from fixed seed, each output/counter checked; report bins and trace checksum |
+
+Formal tasks are separate proof obligations, not cocotb test functions. Clean BMC,
+induction and cover check F1–F4/P1–P3 and qualified F6. Separate negative runs
+expose P1/P2 failures on the supplied Trojan and custom backdoor; see `proofs.md`.
+Historical guide tests `test_first_steps` (four steps) and `test_random_keys`
+(2,000 steps) establish the original baseline only; they are not discovered by
+the current Makefile or included in current coverage.
 
 ## 5. Risk and spec ambiguity
 
@@ -77,16 +80,16 @@ Total: **54 coverpoint bins + 36 cross cells = 90 equally weighted bins**. Prima
 | 4 | Minimum hold/setup/settle time not specified | Ports | stable falling-to-rising simulation convention; add subcycle combinational checks | no physical glitch or timing guarantee |
 | 5 | P3 is weaker than exact increment; P1 is weaker than iff | Contract 1,3 versus Security | add converse grant and exact increment checks/proofs | guide's three-property proof alone cannot sign off full functionality |
 | 6 | Arbitrary trigger key absent from random run | planted-trojan section | use unrestricted formal P1/P2; classify simulation gap as reachability | finite random testing is not an absence proof |
-| 7 | Released pool already saturated by smoke | smoke description | custom pool and random-only Q1 ablation; keep smoke in grading suite | hidden outcomes unavailable |
+| 7 | Released pool already saturated by smoke | smoke description | custom pool and random-only Q1 ablation; keep smoke in grading suite | Gradescope reports 18/20 hidden; implementations unknown |
 | 8 | Parameter space/ranges not fully specified | Parameters | default-only primary claim; optional DW/key matrix if time permits | no exhaustive parameter result |
 | 9 | X/Z behavior unspecified | Ports; conventions disallow X-propagation dependence | binary stimulus and bit-vector formal | no four-state/security unknown analysis |
 
 ## 6. Closure criteria
 
 - Functional coverage target: **100%**, 90/90 default bins, including all 36 cross cells, in full directed+random suite; show random-only curves separately. Report any hole honestly rather than altering the denominator.
-- Mutation target: **7/7 released**, every proposed custom feature mutation classified, and aspirational **20/20 hidden**. The hidden credit threshold is whatever current Gradescope reports, not the old 90% rule; no hidden score is measured locally.
+- Mutation target: 7/7 released and every custom mutation classified. Gradescope measured 18/20 hidden and awarded 10/10 autograder credit. The suite is frozen for study; no hidden-score tuning is performed.
 - Assertions: clean P1–P3 induction PASS plus explicit bounded checks; add exact functional rules and reset exception, with cover witnesses for their enabling conditions. Do not equate an expected-FAIL process exit of zero with a proof PASS.
 - Runtime: complete clean suite **under 30 s locally** (60 s Track C grading limit); bound every measurement; quarantine infrastructure failures from genuine finds.
 - What I will report as **not verified**: every missing bin, surviving mutation and proof obligation, unavailable hidden result and external review; overflow assumptions and timing/parameter limits.
 
-This plan does not verify physical leakage, analog transients, malicious behavior outside the written properties, all possible simulation sequences, or all parameter configurations. Coverage closure shows the declared scenarios ran; proofs establish only their encoded rules and stated assumptions. Phase 2 provides a measured core for review; final sign-off, hidden results and the reviewed/frozen graduate study remain pending.
+This plan does not verify physical leakage, analog transients, malicious behavior outside the written properties, all possible simulation sequences, or all parameter configurations. Coverage closure shows the declared scenarios ran; proofs establish only their encoded rules and stated assumptions. The frozen Q1 study is documented separately under `study/`; REPORT.pdf gives the scoped GO-with-waivers recommendation, subject to student review.

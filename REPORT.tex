@@ -1,0 +1,214 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{mathptmx,booktabs,array,amsmath,url}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\file}[1]{{\small\path{#1}}}
+\begin{document}
+\begin{center}
+{\Large Track C: secure\_gate Sign-Off Report}\\[4pt]
+Christopher Solanilla --- University of Central Florida\\
+Electrical and Computer Engineering\\
+EEE 5703 --- Verification and Validation of Digital Systems\\
+10 December 2026
+\end{center}
+
+\section*{1. Verdict and measured dashboard}
+\textbf{GO with waivers.} The supplied clean design is signed off only for the
+default configuration, with DW=8 and expected key \file{0xA5A51234}, under the binary,
+sampled contract described below. This is a technical recommendation subject to
+the stated waivers and student review, not approval for physical deployment.
+The planted Trojan is rejected: it violates authorization and masking.
+No sign-off is extended to either backdoor variant or to arbitrary implementations.
+
+\begin{table}[h]
+\centering\small
+\caption{Audited core results and actual Gradescope submission 455478228.
+Coverage is functional, not RTL code coverage. Local time includes build.}
+\label{tab:dashboard}
+\input{results/report/dashboard.tex}
+\end{table}
+
+The waivers are the filename-only lint rule, provisional modulo-256 overflow,
+default-parameter/model scope, and incomplete simulation fault detection. The
+two unknown hidden survivors remain explicit residual risk; full autograder
+credit is not evidence that all possible defects are detected. The packet's
+local runtime target is below 30 s (60 s limit); the measured 14.89 s meets it.
+The earlier rejected oversized upload is not a mutation-detection measurement.
+
+\newpage
+\section*{2. Contract, environment and the two strategies}
+The gate must grant if and only if the full 32-bit key matches. Granted payloads
+pass unchanged; wrong-key payloads are zero. The eight-bit counter increments
+on each granted rising edge, holds when locked, and clears on synchronous
+active-low reset with reset priority. Combinational outputs continue to follow
+key and payload during reset; the written contract resets the counter only.
+The security rules are P1 (grant implies correct key), P2 (wrong key implies
+zero output), and P3 (count changes only on granted cycles, except reset).
+P1 alone omits correct-key availability, and P3 alone omits exact increments;
+both simulation and formal therefore check the stronger functional contract.
+
+\subsection*{Strategy 1: constrained-random verification and independent checking}
+\file{env/gate_env.py} separates input driving, public-pin monitoring and a
+specification scoreboard. Expected authorization comes from the input key,
+not the DUT's grant. Inputs are driven on falling edges, combinational results
+are checked after settling, and count stability and post-rising-edge state are
+checked independently. Three directed subcycle observations exercise immediate
+output changes without a clock. No supplied RTL or smoke test was altered.
+
+\file{env/stimulus.py} uses PyVSC to shape exact keys, single-bit near misses,
+sparse/broad mismatches and complements, with zero/ones/other payloads. The seed
+is \file{0xC0FFEE}; STEPS=1024 adds exactly 1,024 draws. Reset occurs every
+1,024th draw, preserving nested budget prefixes. Fixed smoke includes its own
+200 seeded keys. The directed matrix in \file{test_final.py} adds all 32
+single-bit errors, walking payloads, counter holds/boundaries and four reset
+cells, including matching-key reset with nonzero state.
+
+The four current tests are \file{test_security_property},
+\file{test_access_count}, \file{test_contract_corners} and
+\file{test_random_contract}. All pass on clean RTL. The frozen full suite finds
+7/7 released and 8/9 custom mutations through genuine checking failures, with
+passing clean baselines; build failures and timeouts are excluded. Smoke already
+found all seven released bugs, so no released-score gain is attributed to CRV.
+The random-only experiment reaches 84/90 bins; directed traffic supplies the
+remaining reset/boundary scenarios. Simulation demonstrates the reset-to-wrap
+sequence and executable runtime but cannot exclude an unsampled exact-key trigger.
+
+\subsection*{Strategy 2: formal verification of the encoded contract}
+\file{formal/gate_props.sv} and \file{formal/gate.sby} check authorization,
+masking, correct-key availability/forwarding, exact increment, locked hold and
+reset priority. Clean depth-12 BMC and k-induction pass; six cover witnesses
+reach matching/wrong keys, wrap, hold, reset priority and increment. Separate
+negative BMC tasks expose P1/P2 failures on both backdoors. Independent P3-only
+induction passes on both, rather than merely failing to report P3 in a combined
+check. Table~\ref{tab:security} separates those results.
+
+There are no \file{assume} statements restricting key, payload or reset.
+The initial DUT count is unconstrained; a history-valid flag suppresses only
+nonexistent preceding-cycle obligations. Thus the shallow wrap cover establishes
+an enabling condition in this model, not 256 increments from reset. Directed
+simulation exercises that path separately. Formal closes the known arbitrary-key
+simulation gap, but proves only the encoded binary/default-configuration rules.
+
+\newpage
+\section*{3. Security results, coverage and mutation survivors}
+\begin{table}[h]
+\centering\small
+\caption{Security-property results. P3 includes the synchronous-reset exception;
+backdoor counterexamples use payload 1 and forward unauthorized data.}
+\label{tab:security}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.20\linewidth}p{0.20\linewidth}p{0.22\linewidth}@{}}
+\toprule Variant & P1 & P2 & P3 \\\midrule
+Clean & BMC/induction PASS & BMC/induction PASS & BMC/induction PASS \\
+Supplied Trojan & BMC FAIL, \file{DEADBEEF} & BMC FAIL, output 1 & P3-only induction PASS \\
+Custom arbitrary backdoor & BMC FAIL, \file{13579BDF} & BMC FAIL, output 1 & P3-only induction PASS \\\bottomrule
+\end{tabular}
+\end{table}
+
+An unauthorized grant can still produce internally consistent counter behavior.
+P3 uses actual grant: at a backdoor trigger, grant is 1, so its locked-hold
+antecedent is false. Passing P3 alone therefore does not establish authorization.
+P1/P2 provide that security boundary. The saved counterexamples can assert reset:
+the combinational authorization/masking requirements are not reset-disabled.
+The clean proof also enforces exact increments, which bare P3 does not require.
+
+\subsection*{Coverage closure and its meaning}
+The predeclared model has 54 coverpoint bins and 36 cross cells, with no illegal
+or ignored bins. X1 crosses previous/current grant (4 cells); X2 crosses key
+distance and payload class (18); X3 crosses reset pre-count and key class (4);
+X4 crosses pre-count region and grant (10). Table~\ref{tab:dashboard} gives
+the measured first closure edge for each cross. Directed closure occurs at
+sampled edge 354; startup reset and subcycle checks receive no coverage credit.
+Independent directed/random reports share the same 90-bin model, and their union
+is 90/90, not a 180-bin target. Mutation-run coverage is never merged into clean
+coverage. Random-only misses six reset/boundary bins, all hit by directed tests.
+
+Complete functional coverage does not establish exhaustive correctness. A class
+has a hit after one representative, while many exact keys, payloads and histories
+remain unsampled. The separate Q1 study confirms fixed-test saturation: all six
+full-suite budgets and the zero-random reference have 36/36 crosses, released
+7/7 and custom 8/9. These fixed contributions must not be credited to added random
+transactions. The study is a separate deliverable, not required to run this suite.
+
+\subsection*{Survivors and observability}
+There are no released survivors. The sole custom simulation survivor is
+\file{arbitrary_backdoor}, whose extra key \file{0x13579BDF} is absent from the
+measured stimulus. This is a known reachability gap: grant and masking checks
+would observe the fault if driven. Formal produces its P1/P2 counterexample;
+that result is not counted as a simulation find. The eight detected custom faults
+exercise comparator/payload bits, a conditional leak, count arithmetic/hold,
+reset priority, stale registered payload and saturation. The saturation verdict
+is conditional on the provisional overflow interpretation.
+
+Gradescope finds 18/20 hidden faults: standard 8/8, hard 8/8, very hard 2/4.
+The two hidden survivors' implementations, trigger conditions and survival causes
+are unknown. Neither reachability nor observability can be assigned from those
+aggregate counts. Detection speed and simulated failure times are remote
+measurements; local wall times are not substitutes for those fields.
+
+\newpage
+\section*{4. Waivers, residual risk and reproduction}
+\begin{enumerate}
+\item \emph{Lint waiver.} Each supplied variant declares module
+\file{secure_gate} in a variant-named file, producing one DECLFILENAME warning.
+\file{lint_waivers.vlt} waives only that filename rule; raw and waived lint logs
+show zero remaining warnings. This waiver does not establish functional correctness.
+\item \emph{Specification ambiguity.} The eight-bit counter's overflow behavior
+is not explicit. Modulo-256 is provisional, not an instructor-confirmed
+requirement. Exact recurrence proofs, reset-to-wrap checks and saturation-mutant
+detection are conditional on it. P3 also requires a reset exception to agree
+with the explicit reset contract. Output isolation during reset is not promised.
+\item \emph{Reachability.} Finite stimulus does not enumerate all keys or long
+histories. Full coverage coexists with the known custom survivor and two unknown
+hidden survivors. Broad coverage classes and the fixed reset schedule limit
+what additional random budget can establish. Formal addresses encoded properties
+without enumerating keys, not every possible malicious behavior.
+\item \emph{Observability and model scope.} Settled binary samples and selected
+subcycle checks omit unsampled transients, physical timing, X/Z behavior,
+metastability, power/fault injection and side channels. Non-default DW/key
+configurations are unverified. Formal uses a sampled-clock bit-vector model and
+an unconstrained initial counter; no initial absolute count is promised before reset.
+\item \emph{Evidence population.} One primary seed, one small design and selected
+mutation pools do not estimate general defect-detection probability. Full
+autograder credit establishes the reported grading outcome, not absence of faults.
+\end{enumerate}
+
+\subsection*{Reproduction and evidence map}
+The verification sources are frozen at tag \file{q1-verification-freeze}, commit
+\file{d4ef1b6}; the manifest records 20 source hashes and the byte match of 14
+files to successful submission snapshot \file{100ea5c}. The final archive keeps
+root-level tests/helpers, documents, coverage export, lint and selected raw
+mutation/formal evidence. \file{PACKAGE_MANIFEST.json} records its inventory.
+Inside the extracted core snapshot, activate the course environment and run:
+\begin{quote}\ttfamily\small make -s SIM=icarus\end{quote}
+This direct command requires cocotb, PyVSC, cocotb-coverage and Icarus, but no Git
+metadata or development harness. The final packet's grader uses trusted clean
+RTL and its own Makefile; formal and lint count through saved evidence.
+
+From the full development repository, with \file{.venv} active:
+\begin{quote}\ttfamily\small
+python code/capstone/trojan/build\_report.py\\
+python code/capstone/trojan/audit.py --source-revision 194ac74 \char92{}\\
+\hspace*{1em}--results code/capstone/trojan/results/review \char92{}\\
+\hspace*{1em}--output code/capstone/trojan/results/final\_audit\_reproduce
+\end{quote}
+Use a fresh audit output path. The audit compares saved manifests to their
+historical revision, including packaging code; the freeze check separately
+validates current protected sources. \file{README.md} in the development repository
+documents clean, pool, formal and lint reproduction commands and seeds.
+\file{results/review/clean_v1/} contains JUnit, counts, first hits and timing;
+\file{results/review/audit/} contains the audited summary and convergence curve;
+\file{results/review/released_v1/} and \file{custom_v1/} retain course JSON,
+logs and JUnit. \file{results/formal_v2/} contains seven task verdicts and both
+counterexamples; \file{proofs.md} explains their scope. Lint raw/waived logs are
+under \file{results/review/lint_v1/}; remote aggregates and the verbatim excerpt
+are under \file{results/gradescope/}. \file{vplan.md}, \file{closure.md},
+\file{FINDINGS.md} and \file{strategies.md} provide detailed traceability.
+
+Measured tools: Python 3.11.16, cocotb 1.9.2, PyVSC 0.9.5.27214109393,
+cocotb-coverage 1.2.0, Icarus 13.0, Verilator 5.050, Yosys 0.68+post and
+Z3 4.16.0; SymbiYosys reports version unknown, with its executable identity
+retained. Required AI assistance is disclosed in \file{ai_log.md} and
+\file{CONTRIBUTIONS.md}. Final student review, applicable attestations and manual
+submission remain administrative actions; no upload or course approval is claimed.
+\end{document}
